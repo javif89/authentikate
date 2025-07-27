@@ -48,5 +48,5 @@ jobs:
           file: ${{ github.workspace }}/Dockerfile
           push: true
           tags: |
-            gitgud.foo/thegrind/flowtodo:latest
-            gitgud.foo/thegrind/flowtodo:${{ github.event.release.tag_name }}
+            gitgud.foo/thegrind/authentikate:latest
+            gitgud.foo/thegrind/authentikate:${{ github.event.release.tag_name }}

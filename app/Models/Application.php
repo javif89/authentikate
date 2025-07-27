@@ -7,4 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Application extends Model
 {
     protected $guarded = ['id'];
+
+    public function getIconUrl()
+    {
+        return $this->icon;
+    }
 }

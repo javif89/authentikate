@@ -38,6 +38,7 @@ Route::prefix('application/o')->group(function () {
     Route::post('token', [OIDCController::class, 'token'])->withoutMiddleware(VerifyCsrfToken::class)->name('auth.token');
     Route::get('userinfo', [OIDCController::class, 'userinfo'])->name('auth.userinfo');
     Route::get('confirm', ConsentScreen::class)->name('auth.confirm');
+    Route::get('logout', [OIDCController::class, 'logout'])->name('auth.logout');
 });
 Route::get('.well-known/jwks.json', [OIDCController::class, 'jwks'])->name('auth.keys');
 Route::get('.well-known/openid-configuration', [OIDCController::class, 'openidConfig'])->name('auth.openid-configuration');

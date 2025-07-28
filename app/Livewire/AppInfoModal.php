@@ -15,11 +15,6 @@ class AppInfoModal extends Component
     public string $query = '';
     public ?string $icon = null;
 
-    public function mount()
-    {
-        $this->loadApp(4);
-    }
-
     public function updated($prop)
     {
         if ($prop == "query") {

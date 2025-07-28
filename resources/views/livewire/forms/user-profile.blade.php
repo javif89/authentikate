@@ -15,8 +15,12 @@
             </div>
             <div class="flex-1 flex flex-col justify-between">
                 <flux:text>{{auth()->user()->name}}</flux:text>
+                @if (!empty(auth()->user()->preferred_username))
                 <flux:text>{{auth()->user()->preferred_username}} <span class="italic">(preferred username)</span>
                 </flux:text>
+                @else
+                <flux:text>No preferred username</flux:text>
+                @endif
                 <flux:text>{{auth()->user()->email}}</flux:text>
             </div>
         </div>

@@ -134,8 +134,13 @@ class OIDCController extends Controller
 
         $accessToken = Str::random(64);
 
-        $user->tokens()->updateOrCreate(['application_id' => $client->id], [
-            'token' => $accessToken
+        $user->tokens()->create([
+            'application_id' => $client->id,
+            'token' => $accessToken,
+            'issued_at' => now()->toDateTimeString(),
+            'expires_at' => now()->addMonth()->toDateTimeString(),
+            'ip' => $request->ip(),
+            'user_agent' => $request->userAgent(),
         ]);
 
         return response()->json([
@@ -216,5 +221,10 @@ class OIDCController extends Controller
                 'picture'
             ]
         ]);
+    }
+
+    public function logout(Request $request)
+    {
+        return view('logged-out');
     }
 }

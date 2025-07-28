@@ -18,7 +18,7 @@ class UserProfile extends Component
     public string $name = '';
     public string $email = '';
     public ?string $preferred_username = null;
-    public string $avatar = '';
+    public ?string $avatar = null;
     #[Validate('image|max:10000')]
     public $avatarUpload;
     // Password
@@ -68,22 +68,26 @@ class UserProfile extends Component
         $this->dispatch('profile-updated', name: $user->name);
     }
 
-    /**
-     * Send an email verification notification to the current user.
-     */
-    public function resendVerificationNotification(): void
+    public function updatePassword(): void
     {
-        $user = Auth::user();
+        try {
+            $validated = $this->validate([
+                'current_password' => ['required', 'string', 'current_password'],
+                'password' => ['required', 'string', PasswordRule::defaults(), 'confirmed'],
+            ]);
+        } catch (ValidationException $e) {
+            $this->reset('current_password', 'password', 'password_confirmation');
 
-        if ($user->hasVerifiedEmail()) {
-            $this->redirectIntended(default: route('dashboard', absolute: false));
-
-            return;
+            throw $e;
         }
 
-        $user->sendEmailVerificationNotification();
+        Auth::user()->update([
+            'password' => Hash::make($validated['password']),
+        ]);
 
-        Session::flash('status', 'verification-link-sent');
+        $this->reset('current_password', 'password', 'password_confirmation');
+
+        $this->dispatch('password-updated');
     }
 
     public function render()

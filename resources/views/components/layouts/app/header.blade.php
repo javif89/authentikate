@@ -57,8 +57,10 @@
                 <flux:menu.separator />
 
                 <flux:menu.radio.group>
-                    <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}
-                    </flux:menu.item>
+                    <flux:modal.trigger name="user-profile">
+                        <flux:menu.item>{{ __('Edit your profile') }}
+                        </flux:menu.item>
+                    </flux:modal.trigger>
                 </flux:menu.radio.group>
 
                 <flux:menu.separator />

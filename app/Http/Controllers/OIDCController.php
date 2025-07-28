@@ -172,7 +172,8 @@ class OIDCController extends Controller
             'sub' => (string) $user->id,
             'email' => $user->email,
             'name' => $user->name,
-            'preferred_username' => str($user->name)->slug()->toString(),
+            'preferred_username' => $user->preferred_username,
+            'picture' => $user->avatar ? $user->avatarUrl() : null
         ]);
     }
 
@@ -206,7 +207,14 @@ class OIDCController extends Controller
             'scopes_supported' => ["openid", "profile", "email"],
             'response_types_supported' => ["code"],
             "jwks_uri" => route('auth.keys'),
-            "id_token_signing_alg_values_supported" => ["RS256"]
+            "id_token_signing_alg_values_supported" => ["RS256"],
+            'claims_supported' => [
+                'sub',
+                'email',
+                'name',
+                'preferred_username',
+                'picture'
+            ]
         ]);
     }
 }

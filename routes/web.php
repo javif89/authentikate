@@ -5,8 +5,10 @@ use App\Livewire\ConsentScreen;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
+use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,6 +25,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('settings/password', Password::class)->name('settings.password');
     Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
 });
+
+Route::get('avatars/{path}', function (string $path) {
+    $path = Storage::disk('avatars')->path($path);
+
+    return response()->file($path);
+})->name('user.avatar');
 
 // OIDC Endpoints
 Route::prefix('application/o')->group(function () {

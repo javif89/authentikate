@@ -23,6 +23,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'avatar',
+        'preferred_username'
     ];
 
     /**
@@ -63,5 +65,10 @@ class User extends Authenticatable
     public function tokens(): HasMany
     {
         return $this->hasMany(AuthenticationToken::class);
+    }
+
+    public function avatarUrl()
+    {
+        return route('user.avatar', ['path' => $this->avatar]);
     }
 }

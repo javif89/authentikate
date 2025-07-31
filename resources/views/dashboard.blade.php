@@ -4,6 +4,9 @@
             <livewire:forms.user-profile />
         </div>
         <div class="mt-4">
+            <livewire:manage-authentication-tokens />
+        </div>
+        <div class="mt-4">
             <livewire:app-container />
         </div>
     </div>

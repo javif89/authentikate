@@ -2,15 +2,18 @@
 
 namespace App\Livewire;
 
+use App\Mail\InvitationMail;
 use App\Models\Invitation;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Mail;
 use Livewire\Component;
 
 class ManageUsers extends Component
 {
     public string $invite_email = '';
+    public bool $send_email = false;
     public Collection $users;
     public Collection $invitations;
 
@@ -19,7 +22,7 @@ class ManageUsers extends Component
         // Only load data if user is authorized to view it
         if (auth()->user()->can('viewAny', User::class)) {
             $this->users = User::all();
-            $this->invitations = Invitation::all();
+            $this->invitations = Invitation::orderBy('accepted_at', 'desc')->get();
         }
     }
 
@@ -33,11 +36,20 @@ class ManageUsers extends Component
             'invited_by' => auth()->user()->id,
             'expires_at' => now()->addDays(7),
         ]);
+
+        // Send email if checkbox is checked
+        if ($this->send_email) {
+            Mail::to($inv->email)->send(new InvitationMail($inv));
+        }
+
         Flux::modal('invite-user')->close();
 
         // Refresh the data
         $this->invitations = Invitation::all();
         $this->invite_email = '';
+        $this->send_email = false;
+
+        session()->flash('success', 'Invitation created successfully' . ($emailSent ? ' and email sent' : '') . '.');
     }
 
     public function deleteUser(User $user)

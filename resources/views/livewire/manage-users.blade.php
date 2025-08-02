@@ -3,19 +3,19 @@
     <div class="flex justify-between items-center">
         <flux:heading size="xl">Users</flux:heading>
     </div>
-    
+
     @if (session()->has('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded my-4">
-            {{ session('success') }}
-        </div>
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded my-4">
+        {{ session('success') }}
+    </div>
     @endif
-    
+
     @if (session()->has('error'))
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded my-4">
-            {{ session('error') }}
-        </div>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded my-4">
+        {{ session('error') }}
+    </div>
     @endif
-    
+
     <flux:separator class="my-8" />
     @foreach ($users as $u)
     <x-card class="flex items-center justify-between p-6">
@@ -30,13 +30,13 @@
         </div>
         <div class="flex gap-2 items-center">
             @can('update', $u)
-                <flux:select wire:change="changeUserRole({{ $u->id }}, $event.target.value)" size="sm">
-                    <option value="user" {{ !$u->isAdmin() ? 'selected' : '' }}>User</option>
-                    <option value="admin" {{ $u->isAdmin() ? 'selected' : '' }}>Admin</option>
-                </flux:select>
+            <flux:select wire:change="changeUserRole({{ $u->id }}, $event.target.value)" size="sm">
+                <option value="user" {{ !$u->isAdmin() ? 'selected' : '' }}>User</option>
+                <option value="admin" {{ $u->isAdmin() ? 'selected' : '' }}>Admin</option>
+            </flux:select>
             @endcan
             @can('delete', $u)
-                <flux:button variant="danger" size="sm" wire:click="deleteUser({{ $u->id }})">Delete</flux:button>
+            <flux:button variant="danger" size="sm" wire:click="deleteUser({{ $u->id }})">Delete</flux:button>
             @endcan
         </div>
     </x-card>
@@ -78,6 +78,7 @@
         <flux:separator class="my-4" />
         <form wire:submit="inviteUser" class="flex flex-col gap-4">
             <flux:input label="Email" wire:model="invite_email" />
+            <flux:checkbox label="Send invitation email" wire:model="send_email" />
             <flux:button type="submit" variant="primary">Create invitation</flux:button>
         </form>
     </flux:modal>

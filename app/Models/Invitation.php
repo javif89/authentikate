@@ -27,4 +27,9 @@ class Invitation extends Model
         $this->accepted_at = now();
         $this->save();
     }
+
+    public function getInviteUrl(): string
+    {
+        return route('register', ['code' => $this->code]);
+    }
 }

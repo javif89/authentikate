@@ -5,6 +5,7 @@ use App\Livewire\ConsentScreen;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
+use App\Mail\InvitationMail;
 use App\Models\User;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
@@ -42,4 +43,17 @@ Route::prefix('application/o')->group(function () {
 });
 Route::get('.well-known/jwks.json', [OIDCController::class, 'jwks'])->name('auth.keys');
 Route::get('.well-known/openid-configuration', [OIDCController::class, 'openidConfig'])->name('auth.openid-configuration');
+
+// Test route for invitation email preview
+Route::get('/test-invitation-email', function () {
+    $invitation = new \App\Models\Invitation([
+        'email' => 'test@example.com',
+        'code' => 'test-invitation-code-123',
+        'expires_at' => now()->addDays(7),
+        'invited_by' => 1,
+    ]);
+
+    return new \App\Mail\InvitationMail($invitation);
+})->middleware('auth');
+
 require __DIR__ . '/auth.php';

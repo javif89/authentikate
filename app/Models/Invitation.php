@@ -21,4 +21,10 @@ class Invitation extends Model
     {
         return empty($this->accepted_at);
     }
+
+    public function accept(): void
+    {
+        $this->accepted_at = now();
+        $this->save();
+    }
 }

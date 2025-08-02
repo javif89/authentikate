@@ -167,8 +167,13 @@ class OIDCController extends Controller
         // if (!$token || $token->expires_at->isPast()) {
         //     return response()->json(['error' => 'invalid_token'], 401);
         // }
+        
+        if (empty($token)) {
+            return response()->json(['error' => 'invalid_token'], 401);
+        }
+        
         $user = $token->user;
-        if (empty($token) || empty($user)) {
+        if (empty($user)) {
             return response()->json(['error' => 'invalid_token'], 401);
         }
 
@@ -208,7 +213,7 @@ class OIDCController extends Controller
             'issuer' => config('app.url'),
             'authorization_endpoint' => route('auth.authorize'),
             'token_endpoint' => route('auth.token'),
-            'useringo_endpoint' => route('auth.userinfo'),
+            'userinfo_endpoint' => route('auth.userinfo'),
             'scopes_supported' => ["openid", "profile", "email"],
             'response_types_supported' => ["code"],
             "jwks_uri" => route('auth.keys'),

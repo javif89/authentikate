@@ -4,9 +4,12 @@ namespace App\Livewire\Forms;
 
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password as PasswordRule;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -19,6 +22,7 @@ class UserProfile extends Component
     public string $email = '';
     public ?string $preferred_username = null;
     public ?string $avatar = null;
+    public bool $auto_approve_apps = false;
     #[Validate('image|max:10000')]
     public $avatarUpload;
     // Password
@@ -32,6 +36,7 @@ class UserProfile extends Component
         $this->email = Auth::user()->email;
         $this->preferred_username = Auth::user()->preferred_username;
         $this->avatar = Auth::user()->avatar;
+        $this->auto_approve_apps = Auth::user()->auto_approve_apps;
     }
 
     /**
@@ -51,7 +56,8 @@ class UserProfile extends Component
                 'max:255',
                 Rule::unique(User::class)->ignore($user->id),
             ],
-            'preferred_username' => 'string|max:255'
+            'preferred_username' => 'string|max:255',
+            'auto_approve_apps' => 'boolean'
         ]);
 
         $user->fill($validated);

@@ -50,6 +50,9 @@
                     <flux:input wire:model="preferred_username" :label="__('Preferred Username')" type="text" required
                         autofocus autocomplete="username" />
                     <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
+                    <flux:checkbox wire:model="auto_approve_apps" 
+                        :label="__('Auto-approve applications I\'ve previously authorized')" 
+                        :description="__('Skip confirmation screen for apps you\'ve already approved')" />
                 </div>
             </div>
 

@@ -20,22 +20,38 @@ class OIDCController extends Controller
 {
     public function authorize(Request $request)
     {
-
-        // $valid = $request->validate([
-        //     'client_id' => 'required',
-        //     'redirect_uri' => 'required|url',
-        //     'response_type' => 'required|in:code',
-        // ]);
         $client = Application::where('client_id', $request->client_id)->firstOrFail();
 
         if ($client->redirect_uri !== $request->redirect_uri) {
             abort(403, 'Redirect URI mismatch');
         }
 
+        $user = auth()->user();
+        
+        // Check if user has auto-approval enabled and has previously authorized this app
+        $hasAuthorizedBefore = $user->tokens()->where('application_id', $client->id)->exists();
+        
+        if ($user->auto_approve_apps && $hasAuthorizedBefore) {
+            // Auto-approve: generate code and redirect directly
+            $code = Str::random(40);
+            Log::info("Auto-approving and caching code: $code");
+            Cache::put("auth_code:$code", [
+                'user_id' => $user->id,
+                'client_id' => $client->id,
+                'scope' => $request->scope,
+                'code_challenge' => $request->code_challenge ?? null,
+                'code_challenge_method' => $request->code_challenge_method ?? null,
+                'nonce' => $request->input('nonce') ?? null,
+            ], now()->addMinutes(5));
+
+            return redirect($request->redirect_uri . '?code=' . $code . '&state=' . $request->state);
+        }
+
+        // Standard flow: show confirmation screen
         $code = Str::random(40);
         Log::info("Caching code: $code");
         Cache::put("auth_code:$code", [
-            'user_id' => auth()->id(),
+            'user_id' => $user->id,
             'client_id' => $client->id,
             'scope' => $request->scope,
             'code_challenge' => $request->code_challenge ?? null,

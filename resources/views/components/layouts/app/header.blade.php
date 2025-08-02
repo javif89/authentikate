@@ -17,17 +17,16 @@
         <flux:navbar class="-mb-px max-lg:hidden">
             <flux:navbar.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')"
                 wire:navigate>
-                {{ __('Apps') }}
+                {{ __('Dashboard') }}
             </flux:navbar.item>
-            <flux:navbar.item icon="key" :href="route('tokens')" :current="request()->routeIs('tokens')"
-                wire:navigate>
+            <flux:navbar.item icon="key" :href="route('tokens')" :current="request()->routeIs('tokens')" wire:navigate>
                 {{ __('Tokens') }}
             </flux:navbar.item>
             @can('viewAny', App\Models\User::class)
-                <flux:navbar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')"
-                    wire:navigate>
-                    {{ __('User Management') }}
-                </flux:navbar.item>
+            <flux:navbar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')"
+                wire:navigate>
+                {{ __('User Management') }}
+            </flux:navbar.item>
             @endcan
         </flux:navbar>
 
@@ -66,15 +65,6 @@
 
                 <flux:menu.separator />
 
-                <flux:menu.radio.group>
-                    <flux:modal.trigger name="user-profile">
-                        <flux:menu.item>{{ __('Edit your profile') }}
-                        </flux:menu.item>
-                    </flux:modal.trigger>
-                </flux:menu.radio.group>
-
-                <flux:menu.separator />
-
                 <form method="POST" action="{{ route('logout') }}" class="w-full">
                     @csrf
                     <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
@@ -100,15 +90,15 @@
                     :current="request()->routeIs('dashboard')" wire:navigate>
                     {{ __('Dashboard') }}
                 </flux:navlist.item>
-                <flux:navlist.item icon="key" :href="route('tokens')"
-                    :current="request()->routeIs('tokens')" wire:navigate>
+                <flux:navlist.item icon="key" :href="route('tokens')" :current="request()->routeIs('tokens')"
+                    wire:navigate>
                     {{ __('Tokens') }}
                 </flux:navlist.item>
                 @can('viewAny', App\Models\User::class)
-                    <flux:navlist.item icon="users" :href="route('admin.users')"
-                        :current="request()->routeIs('admin.users')" wire:navigate>
-                        {{ __('User Management') }}
-                    </flux:navlist.item>
+                <flux:navlist.item icon="users" :href="route('admin.users')"
+                    :current="request()->routeIs('admin.users')" wire:navigate>
+                    {{ __('User Management') }}
+                </flux:navlist.item>
                 @endcan
             </flux:navlist.group>
         </flux:navlist>

@@ -5,8 +5,10 @@ namespace App\Livewire;
 use App\Models\AuthenticationToken;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('components.layouts.app')]
 class ManageAuthenticationTokens extends Component
 {
     #[Computed]
@@ -37,6 +39,6 @@ class ManageAuthenticationTokens extends Component
 
     public function render()
     {
-        return view('livewire.manage-authentication-tokens');
+        return view('livewire.manage-authentication-tokens')->title('Authentication Tokens');
     }
 }

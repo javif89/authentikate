@@ -4,10 +4,6 @@
             <livewire:forms.user-profile />
         </div>
         
-        <div class="mt-4">
-            <livewire:manage-authentication-tokens />
-        </div>
-        
         @can('viewAny', App\Models\Application::class)
             <div class="mt-4">
                 <livewire:app-container />
@@ -20,7 +16,7 @@
                     <div class="p-6 text-gray-900">
                         <h3 class="text-lg font-medium">Welcome to AuthentiKate</h3>
                         <p class="mt-2 text-sm text-gray-600">
-                            You can manage your profile and view your authentication tokens above.
+                            You can manage your profile above and view your authentication tokens in the Tokens section.
                         </p>
                     </div>
                 </div>

@@ -19,6 +19,10 @@
                 wire:navigate>
                 {{ __('Apps') }}
             </flux:navbar.item>
+            <flux:navbar.item icon="key" :href="route('tokens')" :current="request()->routeIs('tokens')"
+                wire:navigate>
+                {{ __('Tokens') }}
+            </flux:navbar.item>
             @can('viewAny', App\Models\User::class)
                 <flux:navbar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')"
                     wire:navigate>
@@ -95,6 +99,10 @@
                 <flux:navlist.item icon="layout-grid" :href="route('dashboard')"
                     :current="request()->routeIs('dashboard')" wire:navigate>
                     {{ __('Dashboard') }}
+                </flux:navlist.item>
+                <flux:navlist.item icon="key" :href="route('tokens')"
+                    :current="request()->routeIs('tokens')" wire:navigate>
+                    {{ __('Tokens') }}
                 </flux:navlist.item>
                 @can('viewAny', App\Models\User::class)
                     <flux:navlist.item icon="users" :href="route('admin.users')"

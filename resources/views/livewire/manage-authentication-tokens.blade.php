@@ -1,4 +1,4 @@
-<div>
+<div class="max-w-4xl mx-auto py-12">
     <x-card class="space-y-6 p-6">
         <flux:heading size="lg">Authentication Tokens</flux:heading>
         <flux:subheading>

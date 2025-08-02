@@ -45,11 +45,12 @@ class ManageUsers extends Component
         Flux::modal('invite-user')->close();
 
         // Refresh the data
-        $this->invitations = Invitation::all();
+        $this->invitations->prepend($inv);
+        $this->reset(['invite_email', 'send_email']);
         $this->invite_email = '';
         $this->send_email = false;
 
-        session()->flash('success', 'Invitation created successfully' . ($emailSent ? ' and email sent' : '') . '.');
+        session()->flash('success', 'Invitation created successfully' . ($this->send_email ? ' and email sent' : '') . '.');
     }
 
     public function deleteUser(User $user)
@@ -79,6 +80,24 @@ class ManageUsers extends Component
         $this->users = User::all();
 
         session()->flash('success', "User role updated to {$role}.");
+    }
+
+    public function deleteInvitation(Invitation $invitation)
+    {
+        $this->authorize('invite', User::class);
+
+        // Only allow deletion of pending invitations
+        if (!$invitation->isPending()) {
+            session()->flash('error', 'Cannot delete accepted invitations.');
+            return;
+        }
+
+        $invitation->delete();
+
+        // Refresh the data
+        $this->invitations = Invitation::orderBy('accepted_at', 'desc')->get();
+
+        session()->flash('success', 'Invitation deleted successfully.');
     }
 
     public function render()

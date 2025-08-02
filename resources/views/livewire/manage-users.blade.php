@@ -67,8 +67,11 @@
             <flux:badge>{{$inv->status}}</flux:badge>
             @endswitch
         </div>
-        <div class="flex gap-4 items-center">
+        <div class="flex gap-2 items-center">
             <flux:button variant="primary" size="sm">Copy invite link</flux:button>
+            @if($inv->isPending())
+                <flux:button variant="danger" size="sm" icon="trash" wire:click="deleteInvitation({{ $inv->id }})" />
+            @endif
         </div>
     </x-card>
     @endforeach

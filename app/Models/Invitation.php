@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Invitation extends Model
 {
@@ -26,6 +27,11 @@ class Invitation extends Model
     {
         $this->accepted_at = now();
         $this->save();
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'invited_by', 'id');
     }
 
     public function getInviteUrl(): string

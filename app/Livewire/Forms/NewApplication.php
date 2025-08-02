@@ -16,6 +16,8 @@ class NewApplication extends Component
 
     public function create()
     {
+        $this->authorize('create', Application::class);
+        
         $this->validate();
 
         Application::create([

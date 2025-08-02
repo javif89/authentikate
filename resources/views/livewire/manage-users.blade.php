@@ -1,3 +1,4 @@
+@can('viewAny', App\Models\User::class)
 <div>
     <div class="flex justify-between items-center">
         <flux:heading size="xl">Users</flux:heading>
@@ -9,15 +10,20 @@
             <flux:heading>{{$u->name}}</flux:heading>
             <flux:text>{{$u->email}}</flux:text>
         </div>
+        @can('delete', $u)
+        <flux:button variant="danger" size="sm" wire:click="deleteUser({{ $u->id }})">Delete</flux:button>
+        @endcan
     </x-card>
     @endforeach
     <div class="flex justify-between items-center mt-8">
         <flux:heading size="xl">Invitations</flux:heading>
+        @can('invite', App\Models\User::class)
         <div>
             <flux:modal.trigger name="invite-user">
                 <flux:button variant="primary" icon="plus">Create</flux:button>
             </flux:modal.trigger>
         </div>
+        @endcan
     </div>
     <flux:separator class="my-8" />
     @foreach ($invitations as $inv)
@@ -35,12 +41,12 @@
             <flux:badge>{{$inv->status}}</flux:badge>
             @endswitch
         </div>
-        <flux:text>Invite link: {{route('register', ['code' => $inv->code])}}</flux:text>
         <div class="flex gap-4 items-center">
             <flux:button variant="primary" size="sm">Copy invite link</flux:button>
         </div>
     </x-card>
     @endforeach
+    @can('invite', App\Models\User::class)
     <flux:modal name="invite-user" class="w-96">
         <flux:heading>Invite User</flux:heading>
         <flux:separator class="my-4" />
@@ -49,4 +55,6 @@
             <flux:button type="submit" variant="primary">Create invitation</flux:button>
         </form>
     </flux:modal>
+    @endcan
 </div>
+@endcan

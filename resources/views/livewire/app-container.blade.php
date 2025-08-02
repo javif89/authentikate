@@ -1,17 +1,22 @@
+@can('viewAny', App\Models\Application::class)
 <div>
     <div class="flex items-center justify-end mb-8">
+        @can('create', App\Models\Application::class)
         <flux:modal.trigger name="new-app">
             <flux:button variant="primary" icon="plus">New App</flux:button>
         </flux:modal.trigger>
+        @endcan
     </div>
     <div class="mt-4 grid grid-cols-4 gap-8">
         @foreach ($apps as $app)
         <div class="p-4 flex flex-col gap-4 rounded-md bg-gray-100 dark:bg-zinc-700">
             <div class="flex items-center justify-between">
+                @can('view', $app)
                 <flux:modal.trigger name="app-info">
                     <flux:button icon="eye" variant="subtle" size="sm" inset class="cursor-pointer"
                         x-on:click="$dispatch('appinfo', {id: {{$app->id}}})" />
                 </flux:modal.trigger>
+                @endcan
                 <flux:button wire:click="confirmDelete({{$app->id}})" icon="trash" variant="subtle" size="sm" inset
                     class="cursor-pointer" />
             </div>
@@ -30,5 +35,8 @@
         @endif
     </flux:modal>
     <livewire:app-info-modal />
+    @can('create', App\Models\Application::class)
     <livewire:forms.new-application />
+    @endcan
 </div>
+@endcan

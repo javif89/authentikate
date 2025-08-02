@@ -15,7 +15,10 @@ class AppContainer extends Component
 
     public function mount()
     {
-        $this->loadApps();
+        // Only load data if user is authorized to view it
+        if (auth()->user()->can('viewAny', Application::class)) {
+            $this->loadApps();
+        }
     }
 
     public function loadApps()
@@ -38,6 +41,8 @@ class AppContainer extends Component
 
     public function deleteApp()
     {
+        $this->authorize('delete', $this->confirmDeleteApp);
+
         $this->confirmDeleteApp->delete();
         $deletedId = $this->confirmDeleteApp->id;
         $this->confirmDeleteApp = null;

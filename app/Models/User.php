@@ -24,7 +24,8 @@ class User extends Authenticatable
         'email',
         'password',
         'avatar',
-        'preferred_username'
+        'preferred_username',
+        'is_admin'
     ];
 
     /**
@@ -47,6 +48,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_admin' => 'boolean',
         ];
     }
 
@@ -70,5 +72,10 @@ class User extends Authenticatable
     public function avatarUrl()
     {
         return route('user.avatar', ['path' => $this->avatar]);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->is_admin;
     }
 }

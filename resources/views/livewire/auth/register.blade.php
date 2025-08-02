@@ -6,6 +6,13 @@
             <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">{{ __('Registration is by invitation only. Please contact an administrator to receive an invitation.') }}</p>
             <flux:link :href="route('login')" wire:navigate class="text-sm">{{ __('Return to login') }}</flux:link>
         </div>
+    @elseif(!empty($code) && $invitation === null)
+        <x-auth-header :title="__('Invalid Invitation')" :description="__('This invitation link is not valid')" />
+        
+        <div class="text-center">
+            <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">{{ __('The invitation link you used is invalid or has expired. Please contact an administrator for a new invitation.') }}</p>
+            <flux:link :href="route('login')" wire:navigate class="text-sm">{{ __('Return to login') }}</flux:link>
+        </div>
     @elseif($invitationAccepted)
         <x-auth-header :title="__('Invitation Already Used')" :description="__('This invitation has already been accepted')" />
         

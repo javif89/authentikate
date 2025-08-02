@@ -18,6 +18,7 @@
                     <flux:input wire:model.live="query" label="Icon" />
                 </div>
                 <flux:input wire:model="name" />
+                <flux:input wire:model="redirect_uri" label="Redirect URI" />
                 <div class="flex gap-4">
                     <flux:button class="flex-1" variant="primary" type="submit" x-on:click="edit = false">Save
                     </flux:button>

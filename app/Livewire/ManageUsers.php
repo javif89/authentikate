@@ -8,8 +8,10 @@ use App\Models\User;
 use Flux\Flux;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Mail;
+use Livewire\Attributes\Layout;
 use Livewire\Component;
 
+#[Layout('components.layouts.app')]
 class ManageUsers extends Component
 {
     public string $invite_email = '';
@@ -19,11 +21,9 @@ class ManageUsers extends Component
 
     public function mount()
     {
-        // Only load data if user is authorized to view it
-        if (auth()->user()->can('viewAny', User::class)) {
-            $this->users = User::all();
-            $this->invitations = Invitation::orderBy('accepted_at', 'desc')->get();
-        }
+        // Load data since route is already protected by middleware
+        $this->users = User::all();
+        $this->invitations = Invitation::orderBy('accepted_at', 'desc')->get();
     }
 
     public function inviteUser()
@@ -106,6 +106,6 @@ class ManageUsers extends Component
 
     public function render()
     {
-        return view('livewire.manage-users');
+        return view('livewire.manage-users')->title('User Management');
     }
 }

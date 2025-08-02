@@ -1,4 +1,4 @@
-@can('viewAny', App\Models\User::class)
+<div class="max-w-4xl mx-auto py-12">
 <div>
     <div class="flex justify-between items-center">
         <flux:heading size="xl">Users</flux:heading>
@@ -95,4 +95,4 @@
     </flux:modal>
     @endcan
 </div>
-@endcan
+</div>

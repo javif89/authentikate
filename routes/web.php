@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\OIDCController;
 use App\Livewire\ConsentScreen;
+use App\Livewire\ManageUsers;
 use App\Livewire\Settings\Appearance;
 use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
@@ -18,6 +19,10 @@ Route::get('/', function () {
 Route::view('dashboard', 'dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+
+Route::get('admin/users', ManageUsers::class)
+    ->middleware(['auth', 'can:viewAny,App\Models\User'])
+    ->name('admin.users');
 
 Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');

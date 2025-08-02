@@ -1,11 +1,5 @@
 <x-layouts.app :title="__('Dashboard')">
     <div class="max-w-4xl mx-auto py-12">
-        @can('viewAny', App\Models\User::class)
-            <div class="mb-4">
-                <livewire:manage-users />
-            </div>
-        @endcan
-        
         <div class="grid grid-cols-2">
             <livewire:forms.user-profile />
         </div>

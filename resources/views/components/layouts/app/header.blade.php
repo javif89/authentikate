@@ -19,6 +19,12 @@
                 wire:navigate>
                 {{ __('Apps') }}
             </flux:navbar.item>
+            @can('viewAny', App\Models\User::class)
+                <flux:navbar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')"
+                    wire:navigate>
+                    {{ __('User Management') }}
+                </flux:navbar.item>
+            @endcan
         </flux:navbar>
 
         <flux:spacer />
@@ -90,6 +96,12 @@
                     :current="request()->routeIs('dashboard')" wire:navigate>
                     {{ __('Dashboard') }}
                 </flux:navlist.item>
+                @can('viewAny', App\Models\User::class)
+                    <flux:navlist.item icon="users" :href="route('admin.users')"
+                        :current="request()->routeIs('admin.users')" wire:navigate>
+                        {{ __('User Management') }}
+                    </flux:navlist.item>
+                @endcan
             </flux:navlist.group>
         </flux:navlist>
 

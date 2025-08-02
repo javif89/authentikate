@@ -19,7 +19,7 @@ class InvitationFactory extends Factory
     public function definition(): array
     {
         return [
-            'code' => Invitation::generateCode(),
+            'code' => fake()->unique()->regexify('[A-Za-z0-9]{50}'),
             'email' => fake()->unique()->safeEmail(),
             'invited_by' => User::factory(),
             'expires_at' => now()->addDays(7),

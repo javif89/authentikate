@@ -30,6 +30,10 @@ class ManageUsers extends Component
     {
         $this->authorize('invite', User::class);
 
+        $this->validate([
+            'invite_email' => 'required|email|unique:invitations,email|unique:users,email',
+        ]);
+
         $inv = Invitation::create([
             'code' => str()->random(50),
             'email' => $this->invite_email,
@@ -38,7 +42,8 @@ class ManageUsers extends Component
         ]);
 
         // Send email if checkbox is checked
-        if ($this->send_email) {
+        $emailSent = $this->send_email;
+        if ($emailSent) {
             Mail::to($inv->email)->send(new InvitationMail($inv));
         }
 
@@ -47,10 +52,9 @@ class ManageUsers extends Component
         // Refresh the data
         $this->invitations->prepend($inv);
         $this->reset(['invite_email', 'send_email']);
-        $this->invite_email = '';
-        $this->send_email = false;
 
-        session()->flash('success', 'Invitation created successfully' . ($this->send_email ? ' and email sent' : '') . '.');
+        $message = 'Invitation created successfully' . ($emailSent ? ' and email sent' : '') . '.';
+        session()->flash('success', $message);
     }
 
     public function deleteUser(User $user)

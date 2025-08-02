@@ -100,14 +100,14 @@ class ApplicationFactory extends Factory
             'Rancher'
         ];
 
-        $appName = $this->faker->randomElement($apps);
+        $appName = fake()->randomElement($apps);
         $kebabName = str($appName)->kebab()->toString();
 
         return [
             'name' => $appName,
-            'client_id' => $this->faker->uuid(),
-            'client_secret' => $this->faker->regexify('[A-Za-z0-9]{40}'),
-            'redirect_uri' => $this->faker->url() . '/auth/callback',
+            'client_id' => fake()->uuid(),
+            'client_secret' => fake()->regexify('[A-Za-z0-9]{40}'),
+            'redirect_uri' => fake()->url() . '/auth/callback',
             'icon' => "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{$kebabName}.webp",
         ];
     }

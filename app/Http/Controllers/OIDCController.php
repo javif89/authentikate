@@ -126,7 +126,7 @@ class OIDCController extends Controller
 
         // Generate ID token (JWT)
         Log::info("GENERATING TOKEN");
-        $privateKey = InMemory::file(storage_path('oauth/private.pem'));
+        $privateKey = InMemory::file($this->getPrivateKeyPath());
 
         $token = (new JwtFacade())->issue(
             new Sha256(),
@@ -205,7 +205,7 @@ class OIDCController extends Controller
 
     public function jwks()
     {
-        $pubKeyPath = storage_path('oauth/public.pem');
+        $pubKeyPath = $this->getPublicKeyPath();
         $keyDetails = openssl_pkey_get_details(openssl_pkey_get_public(file_get_contents($pubKeyPath)));
 
         $modulus = $keyDetails['rsa']['n'];
@@ -247,5 +247,29 @@ class OIDCController extends Controller
     public function logout(Request $request)
     {
         return view('logged-out');
+    }
+
+    /**
+     * Get the private key path based on environment.
+     */
+    protected function getPrivateKeyPath(): string
+    {
+        if (app()->environment('testing')) {
+            return storage_path('testing/oauth/private.pem');
+        }
+
+        return storage_path('oauth/private.pem');
+    }
+
+    /**
+     * Get the public key path based on environment.
+     */
+    protected function getPublicKeyPath(): string
+    {
+        if (app()->environment('testing')) {
+            return storage_path('testing/oauth/public.pem');
+        }
+
+        return storage_path('oauth/public.pem');
     }
 }

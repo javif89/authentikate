@@ -4,25 +4,15 @@ use App\Models\Application;
 use App\Models\AuthenticationToken;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Lcobucci\JWT\Encoding\JoseEncoder;
 use Lcobucci\JWT\Token\Parser;
+use Tests\Support\ManagesTestKeys;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(\Illuminate\Foundation\Testing\RefreshDatabase::class, ManagesTestKeys::class);
 
 beforeEach(function () {
-    // Create OAuth keys for testing
-    Storage::disk('local')->makeDirectory('oauth');
-    $keyPair = openssl_pkey_new([
-        'digest_alg' => 'sha256',
-        'private_key_bits' => 2048,
-        'private_key_type' => OPENSSL_KEYTYPE_RSA,
-    ]);
-    openssl_pkey_export($keyPair, $privateKey);
-    $publicKey = openssl_pkey_get_details($keyPair)['key'];
-    
-    Storage::disk('local')->put('oauth/private.pem', $privateKey);
-    Storage::disk('local')->put('oauth/public.pem', $publicKey);
+    // Ensure test keys exist for each test
+    $this->ensureTestKeysExist();
 });
 
 describe('OIDC Authorization Endpoint', function () {

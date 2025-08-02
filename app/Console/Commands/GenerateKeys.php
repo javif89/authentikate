@@ -11,7 +11,7 @@ class GenerateKeys extends Command
      *
      * @var string
      */
-    protected $signature = 'app:generate-keys';
+    protected $signature = 'app:generate-keys {--path= : Custom path for key directory}';
 
     /**
      * The console command description.
@@ -25,7 +25,7 @@ class GenerateKeys extends Command
      */
     public function handle()
     {
-        $keyDir = storage_path('oauth');
+        $keyDir = $this->getKeyDirectory();
 
         if (!is_dir($keyDir)) {
             mkdir($keyDir, 0700, true);
@@ -60,5 +60,24 @@ class GenerateKeys extends Command
         $this->line("- Public : $publicPath");
 
         return 0;
+    }
+
+    /**
+     * Get the key directory path.
+     */
+    protected function getKeyDirectory(): string
+    {
+        // Use custom path if provided
+        if ($customPath = $this->option('path')) {
+            return $customPath;
+        }
+
+        // Use test directory if in testing environment
+        if (app()->environment('testing')) {
+            return storage_path('testing/oauth');
+        }
+
+        // Default production path
+        return storage_path('oauth');
     }
 }

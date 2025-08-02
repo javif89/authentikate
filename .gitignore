@@ -22,4 +22,5 @@ yarn-error.log
 /.vscode
 /.zed
 /storage/oauth/*
+/storage/testing/*
 /storage/avatars/*

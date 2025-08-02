@@ -50,6 +50,25 @@ class ManageUsers extends Component
         $this->users = User::all();
     }
 
+    public function changeUserRole(User $user, string $role)
+    {
+        $this->authorize('update', $user);
+
+        // Prevent admins from demoting themselves
+        if ($user->id === auth()->id() && $role === 'user') {
+            session()->flash('error', 'You cannot demote yourself from admin.');
+            return;
+        }
+
+        $isAdmin = $role === 'admin';
+        $user->update(['is_admin' => $isAdmin]);
+
+        // Refresh the data
+        $this->users = User::all();
+
+        session()->flash('success', "User role updated to {$role}.");
+    }
+
     public function render()
     {
         return view('livewire.manage-users');

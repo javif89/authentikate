@@ -79,3 +79,6 @@ AuthentiKate is a lightweight SSO/OIDC solution built with Laravel and Livewire,
 - Uses Laravel's built-in authentication system
 - Email verification and password reset supported
 - Uses the free version of FluxUI. A livewire component library.
+
+## Code Guidance
+- Stop initializing collections using collect(). This is not compatible with Database\Eloquent\Collection. It is also not necessary to do this since the components are only visible to the admin

@@ -3,16 +3,42 @@
     <div class="flex justify-between items-center">
         <flux:heading size="xl">Users</flux:heading>
     </div>
+    
+    @if (session()->has('success'))
+        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded my-4">
+            {{ session('success') }}
+        </div>
+    @endif
+    
+    @if (session()->has('error'))
+        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded my-4">
+            {{ session('error') }}
+        </div>
+    @endif
+    
     <flux:separator class="my-8" />
     @foreach ($users as $u)
     <x-card class="flex items-center justify-between p-6">
-        <div class="flex gap-4">
-            <flux:heading>{{$u->name}}</flux:heading>
-            <flux:text>{{$u->email}}</flux:text>
+        <div class="flex gap-4 items-center">
+            <div>
+                <flux:heading>{{$u->name}}</flux:heading>
+                <flux:text>{{$u->email}}</flux:text>
+            </div>
+            <flux:badge color="{{ $u->isAdmin() ? 'yellow' : 'gray' }}">
+                {{ $u->isAdmin() ? 'Admin' : 'User' }}
+            </flux:badge>
         </div>
-        @can('delete', $u)
-        <flux:button variant="danger" size="sm" wire:click="deleteUser({{ $u->id }})">Delete</flux:button>
-        @endcan
+        <div class="flex gap-2 items-center">
+            @can('update', $u)
+                <flux:select wire:change="changeUserRole({{ $u->id }}, $event.target.value)" size="sm">
+                    <option value="user" {{ !$u->isAdmin() ? 'selected' : '' }}>User</option>
+                    <option value="admin" {{ $u->isAdmin() ? 'selected' : '' }}>Admin</option>
+                </flux:select>
+            @endcan
+            @can('delete', $u)
+                <flux:button variant="danger" size="sm" wire:click="deleteUser({{ $u->id }})">Delete</flux:button>
+            @endcan
+        </div>
     </x-card>
     @endforeach
     <div class="flex justify-between items-center mt-8">

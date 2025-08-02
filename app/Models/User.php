@@ -14,6 +14,17 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::creating(function ($user) {
+            if (empty($user->uuid)) {
+                $user->uuid = Str::uuid();
+            }
+        });
+    }
+
     /**
      * The attributes that are mass assignable.
      *
@@ -26,7 +37,8 @@ class User extends Authenticatable
         'avatar',
         'preferred_username',
         'is_admin',
-        'auto_approve_apps'
+        'auto_approve_apps',
+        'uuid'
     ];
 
     /**

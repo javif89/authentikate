@@ -135,7 +135,7 @@ class OIDCController extends Controller
                 $builder = $builder
                     ->issuedBy(config('app.url'))
                     ->permittedFor($client->client_id)
-                    ->relatedTo((string) $user->id)
+                    ->relatedTo((string) $user->uuid)
                     ->issuedAt($issuedAt)
                     ->expiresAt($issuedAt->modify('+5 minutes'))
                     ->withClaim('email', $user->email);
@@ -195,7 +195,7 @@ class OIDCController extends Controller
 
 
         return response()->json([
-            'sub' => (string) $user->id,
+            'sub' => (string) $user->uuid,
             'email' => $user->email,
             'name' => $user->name,
             'preferred_username' => $user->preferred_username,

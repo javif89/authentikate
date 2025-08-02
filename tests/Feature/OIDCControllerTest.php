@@ -263,7 +263,7 @@ describe('OIDC Token Endpoint', function () {
         // Verify ID token is valid JWT
         $parser = new Parser(new JoseEncoder());
         $idToken = $parser->parse($data['id_token']);
-        expect($idToken->claims()->get('sub'))->toBe((string) $user->id);
+        expect($idToken->claims()->get('sub'))->toBe((string) $user->uuid);
         expect($idToken->claims()->get('email'))->toBe($user->email);
     });
 
@@ -424,7 +424,7 @@ describe('OIDC UserInfo Endpoint', function () {
 
         $response->assertStatus(200)
             ->assertJson([
-                'sub' => (string) $user->id,
+                'sub' => (string) $user->uuid,
                 'email' => $user->email,
                 'name' => $user->name,
                 'preferred_username' => $user->preferred_username,

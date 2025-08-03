@@ -17,6 +17,7 @@ setup: ## Install Laravel Octane with FrankenPHP
 # Docker build targets
 build: ## Build the Docker image
 	@echo "Building Docker image: $(IMAGE_NAME):$(VERSION)"
+	npm run build
 	docker build -t $(IMAGE_NAME):$(VERSION) .
 	@echo "✅ Image built successfully"
 
@@ -35,7 +36,7 @@ run: ## Run the container (production-like)
 		-p $(PORT):8000 \
 		-e APP_NAME="AuthentiKate" \
 		-e APP_ENV=production \
-		-e APP_DEBUG=false \
+		-e APP_DEBUG=true \
 		-e APP_KEY=base64:$$(openssl rand -base64 32) \
 		-e APP_URL=http://localhost:$(PORT) \
 		-e DB_CONNECTION=sqlite \

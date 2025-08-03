@@ -1,6 +1,3 @@
-{{--
-fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" {{ $attributes }}
---}}
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" {{ $attributes }} zoomAndPan="magnify"
     viewBox="0 0 174.75 204" preserveAspectRatio="xMidYMid" version="1.2" id="svg19"

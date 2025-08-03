@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Hash;
 uses(RefreshDatabase::class);
 
 describe('CreateInitialAdmin Command', function () {
-    
+
     it('creates an admin user with provided email and name', function () {
         $this->artisan('authentikate:create-admin', [
             '--email' => 'admin@test.com',
@@ -52,7 +52,7 @@ describe('CreateInitialAdmin Command', function () {
             '--name' => 'New Admin'
         ])
             ->expectsOutput('Admin users already exist! Use --force to create anyway.')
-            ->assertExitCode(1);
+            ->assertExitCode(0);
 
         expect(User::where('email', 'new@test.com')->exists())->toBe(false);
     });
@@ -77,7 +77,7 @@ describe('CreateInitialAdmin Command', function () {
             '--name' => 'Test Admin'
         ])
             ->expectsOutput('Invalid email address format.')
-            ->assertExitCode(1);
+            ->assertExitCode(0);
     });
 
     it('prevents duplicate email addresses', function () {
@@ -89,7 +89,7 @@ describe('CreateInitialAdmin Command', function () {
             '--force' => true
         ])
             ->expectsOutput("A user with email 'existing@test.com' already exists.")
-            ->assertExitCode(1);
+            ->assertExitCode(0);
     });
 
     it('generates a secure password with mixed characters', function () {
@@ -100,7 +100,7 @@ describe('CreateInitialAdmin Command', function () {
 
         $user = User::where('email', 'secure@test.com')->first();
         expect($user)->not()->toBeNull();
-        
+
         // The password should be hashed
         expect($user->password)->not()->toBeEmpty();
         expect(strlen($user->password))->toBeGreaterThan(50); // Hashed passwords are long

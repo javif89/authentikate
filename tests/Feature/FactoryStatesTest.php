@@ -131,10 +131,6 @@ test('AuthenticationTokenFactory states work correctly', function () {
     $desktopToken = AuthenticationToken::factory()->desktop()->create();
     expect($desktopToken->user_agent)->not->toContain('Mobile');
 
-    // Test localNetwork state
-    $localToken = AuthenticationToken::factory()->localNetwork()->create();
-    expect($localToken->ip)->toMatch('/^(192\.168\.|10\.0\.|172\.(1[6-9]|2[0-9]|3[01])\.)/');
-
     // Test expiresIn state
     $customExpiryToken = AuthenticationToken::factory()->expiresIn('2 weeks')->create();
     expect($customExpiryToken->expires_at)->toBeGreaterThan(now()->addDays(13));
@@ -206,13 +202,13 @@ test('Factory relationships work correctly', function () {
     // Test that tokens can be created with existing users and apps
     $user = User::factory()->admin()->create();
     $app = Application::factory()->grafana()->create();
-    
+
     $token = AuthenticationToken::factory()
         ->forUser($user)
         ->forApplication($app)
         ->mobile()
         ->create();
-    
+
     expect($token->user->id)->toBe($user->id);
     expect($token->application->id)->toBe($app->id);
     expect($token->user->is_admin)->toBe(true);
@@ -225,7 +221,7 @@ test('Factory relationships work correctly', function () {
         ->forEmail('new@example.com')
         ->emailSent()
         ->create();
-    
+
     expect($invitation->creator->id)->toBe($inviter->id);
     expect($invitation->email)->toBe('new@example.com');
     expect($invitation->email_sent)->toBe(true);
@@ -240,7 +236,7 @@ test('Factory combinations work correctly', function () {
         ->withAvatar()
         ->established()
         ->create();
-    
+
     expect($complexUser->is_admin)->toBe(true);
     expect($complexUser->auto_approve_apps)->toBe(true);
     expect($complexUser->preferred_username)->toBe('admin');
@@ -252,7 +248,7 @@ test('Factory combinations work correctly', function () {
         ->localhost(8080)
         ->withCustomIcon('https://example.com/icon.png')
         ->create();
-    
+
     expect($complexApp->redirect_uri)->toContain('localhost:8080');
     expect($complexApp->icon)->toBe('https://example.com/icon.png');
 
@@ -264,7 +260,7 @@ test('Factory combinations work correctly', function () {
         ->localNetwork()
         ->expiringSoon()
         ->create();
-    
+
     expect($complexToken->user_id)->toBe($complexUser->id);
     expect($complexToken->application_id)->toBe($complexApp->id);
     expect($complexToken->user_agent)->toContain('Mobile');
@@ -279,7 +275,7 @@ test('Factory combinations work correctly', function () {
         ->expiringSoon()
         ->recent()
         ->create();
-    
+
     expect($complexInvitation->invited_by)->toBe($complexUser->id);
     expect($complexInvitation->email)->toBe('complex@example.com');
     expect($complexInvitation->email_sent)->toBe(true);

@@ -111,4 +111,82 @@ class ApplicationFactory extends Factory
             'icon' => "https://cdn.jsdelivr.net/gh/selfhst/icons/webp/{$kebabName}.webp",
         ];
     }
+
+    /**
+     * Indicate that the application has no icon.
+     */
+    public function withoutIcon(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'icon' => null,
+        ]);
+    }
+
+    /**
+     * Indicate that the application uses a custom icon URL.
+     */
+    public function withCustomIcon(string $iconUrl = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'icon' => $iconUrl ?? fake()->imageUrl(100, 100, 'apps', true),
+        ]);
+    }
+
+    /**
+     * Create an application with localhost redirect URI for testing.
+     */
+    public function localhost(int $port = 3000): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'redirect_uri' => "http://localhost:{$port}/auth/callback",
+        ]);
+    }
+
+    /**
+     * Create an application with HTTPS redirect URI.
+     */
+    public function secure(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'redirect_uri' => 'https://' . fake()->domainName() . '/auth/callback',
+        ]);
+    }
+
+    /**
+     * Create a Grafana application for testing.
+     */
+    public function grafana(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Grafana',
+            'redirect_uri' => 'https://grafana.' . fake()->domainName() . '/login/generic_oauth',
+            'icon' => 'https://cdn.jsdelivr.net/gh/selfhst/icons/webp/grafana.webp',
+        ]);
+    }
+
+    /**
+     * Create a Nextcloud application for testing.
+     */
+    public function nextcloud(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Nextcloud',
+            'redirect_uri' => 'https://cloud.' . fake()->domainName() . '/apps/user_oidc/code',
+            'icon' => 'https://cdn.jsdelivr.net/gh/selfhst/icons/webp/nextcloud.webp',
+        ]);
+    }
+
+    /**
+     * Create a test application with predictable values.
+     */
+    public function testApp(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'name' => 'Test Application',
+            'client_id' => 'test-client-id',
+            'client_secret' => 'test-client-secret',
+            'redirect_uri' => 'http://localhost:3000/auth/callback',
+            'icon' => null,
+        ]);
+    }
 }

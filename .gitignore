@@ -24,3 +24,6 @@ yarn-error.log
 /storage/oauth/*
 /storage/testing/*
 /storage/avatars/*
+**/caddy
+frankenphp
+frankenphp-worker.php

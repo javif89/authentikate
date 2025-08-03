@@ -6,3 +6,6 @@ COPY . /app
 
 ENV ENABLE_QUEUE_WORKER=true
 ENV ENABLE_SCHEDULER=true
+
+VOLUME [ "/app/storage/oauth" ]
+VOLUME [ "/app/database" ]

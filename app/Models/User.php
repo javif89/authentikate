@@ -85,6 +85,9 @@ class User extends Authenticatable
 
     public function avatarUrl()
     {
+        if (empty($this->avatar)) {
+            return null;
+        }
         return route('user.avatar', ['path' => $this->avatar]);
     }
 

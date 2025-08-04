@@ -13,8 +13,8 @@
             <div class="flex items-center justify-between">
                 @can('view', $app)
                 <flux:modal.trigger name="app-info">
-                    <flux:button icon="eye" variant="subtle" size="sm" inset class="cursor-pointer"
-                        x-on:click="$dispatch('appinfo', {id: {{$app->id}}})" />
+                    <flux:button icon="eye" data-testid="view-app-{{$app->id}}" variant="subtle" size="sm" inset
+                        class="cursor-pointer" x-on:click="$dispatch('appinfo', {id: {{$app->id}}})" />
                 </flux:modal.trigger>
                 @endcan
                 <flux:button wire:click="confirmDelete({{$app->id}})" icon="trash" variant="subtle" size="sm" inset

@@ -19,7 +19,9 @@ hero:
 #     details: Lorem ipsum dolor sit amet, consectetur adipiscing elit
 ---
 
-<img src="/screenshots/dashboard.png" alt="Banner" class="w-full h-auto !mb-8">
+<div class="dark:bg-white/60 bg-black p-1 rounded-md shadow-sm !mb-8">
+  <img src="/screenshots/dashboard-app-edit.png" alt="Banner" class="w-full h-auto">
+</div>
 
 **AuthentiKate** is a sleek, self-hosted OpenID Connect (OIDC) provider built with Laravel. It's designed for developers and homelabbers who want full control over their identity infrastructure — without the bloat.
 

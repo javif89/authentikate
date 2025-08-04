@@ -42,7 +42,8 @@
 
         <!-- Desktop User Menu -->
         <flux:dropdown position="top" align="end">
-            <flux:profile class="cursor-pointer" :initials="auth()->user()->initials()" />
+            <flux:profile class="cursor-pointer" :avatar="auth()->user()->avatarUrl()"
+                :initials="auth()->user()->initials()" />
 
             <flux:menu>
                 <flux:menu.radio.group>

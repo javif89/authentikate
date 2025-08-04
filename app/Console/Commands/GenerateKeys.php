@@ -36,7 +36,7 @@ class GenerateKeys extends Command
 
         if (file_exists($privatePath) || file_exists($publicPath)) {
             $this->warn('Keys already exist. Aborting.');
-            Command::SUCCESS;
+            return Command::SUCCESS;
         }
 
         $this->info("Generating RSA key pair...");

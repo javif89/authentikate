@@ -21,8 +21,8 @@ class DatabaseSeeder extends Seeder
         //     'password' => Hash::make('password')
         // ]);
 
-        // // Create 8 sample applications
-        // Application::factory(8)->create();
+        // Create 8 sample applications
+        Application::factory(8)->create();
 
         // Create authentication tokens for testing
         $this->call(AuthenticationTokenSeeder::class);

@@ -11,8 +11,15 @@ TEST_CONTAINER_NAME = authentikate-test
 # Make sure to get set up with octane and frankenPHP
 # since that's what the base docker image expects
 setup: ## Install Laravel Octane with FrankenPHP
+	composer install
+	npm install
 	composer require laravel/octane
+	php artisan key:generate
 	php artisan octane:install --server=frankenphp
+	php artisan migrate:fresh
+	php artisan app:generate-keys
+	php artisan authentikate:create-admin --email="admin@admin.com" --name="Admin"
+	php artisan db:seed
 
 # Docker build targets
 build: ## Build the Docker image

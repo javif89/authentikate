@@ -1,0 +1,1 @@
+import{_ as t,c as e,o as a}from"./chunks/framework.ko2zIC2c.js";const _=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"user-guide/installation.md","filePath":"user-guide/installation.md"}'),n={name:"user-guide/installation.md"};function s(i,o,r,c,l,d){return a(),e("div")}const u=t(n,[["render",s]]);export{_ as __pageData,u as default};

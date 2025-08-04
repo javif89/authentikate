@@ -28,4 +28,4 @@ yarn-error.log
 frankenphp
 frankenphp-worker.php
 /docs/.vitepress/cache
-.vitepress
+/docs/node_modules

@@ -12,7 +12,7 @@ on:
 
 jobs:
   ci:
-    runs-on: laravel-runner 
+    runs-on: laravel-runner-php84
     environment: Testing
 
     steps:

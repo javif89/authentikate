@@ -8,4 +8,5 @@ COPY . /app
 # ENV ENABLE_SCHEDULER=true
 
 VOLUME [ "/app/storage/oauth" ]
+VOLUME [ "/app/storage/avatars" ]
 VOLUME [ "/app/database" ]

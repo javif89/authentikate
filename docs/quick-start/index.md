@@ -33,6 +33,10 @@ openssl rand -base64 32
 > are stored. If these change, all the authentication will be messed up.
 
 
+> [!WARNING]
+> You should to bind to the `/app/storage/avatars` volume so you don't lose all avatars on restart. 
+
+
 ::: code-group
 
 ```yaml [docker-compose.yml]

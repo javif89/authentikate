@@ -38,7 +38,7 @@
             <div x-show="!dockerView" class="space-y-4">
                 <flux:input label="Client ID" disabled value="{{$app->client_id}}" copyable />
                 <flux:input label="Client Secret" disabled value="{{$app->client_secret}}" copyable />
-                <flux:input label="Redirect URI" disabled value="{{$app->redirect_uri}}" copyable />
+                <flux:input label="OIDC Discovery" disabled value="{{route('auth.openid-configuration')}}" copyable />
                 <flux:input label="Authorization Endpoint" disabled value="{{route('auth.authorize')}}" copyable />
                 <flux:input label="Token Endpoint" disabled value="{{route('auth.token')}}" copyable />
                 <flux:input label="User Endpoint" disabled value="{{route('auth.userinfo')}}" copyable />

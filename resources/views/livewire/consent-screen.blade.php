@@ -1,5 +1,5 @@
 <div class="flex max-w-xl mx-auto min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-    <x-card>
+    <x-card class="p-10">
         <flux:heading>You're about to log into</flux:heading>
         <flux:heading size="xl">{{ $client->name }}</flux:heading>
         <flux:separator />

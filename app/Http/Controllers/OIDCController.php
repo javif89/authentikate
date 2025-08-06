@@ -145,7 +145,7 @@ class OIDCController extends Controller
                     ->permittedFor($client->client_id)
                     ->relatedTo((string) $user->uuid)
                     ->issuedAt($issuedAt)
-                    ->expiresAt($issuedAt->modify('+5 minutes'))
+                    ->expiresAt($issuedAt->modify('+5 weeks'))
                     ->withClaim('email', $user->email);
 
                 if (!empty($payload['nonce'])) {
@@ -162,7 +162,7 @@ class OIDCController extends Controller
             'application_id' => $client->id,
             'token' => $accessToken,
             'issued_at' => now()->toDateTimeString(),
-            'expires_at' => now()->addMonth()->toDateTimeString(),
+            'expires_at' => now()->addWeeks(5)->toDateTimeString(),
             'ip' => $request->ip(),
             'user_agent' => $request->userAgent(),
         ]);
